@@ -68,7 +68,8 @@ h3{font-family:var(--d);font-weight:700;letter-spacing:-.01em}
 /* ---------- capa */
 .s-cover .canvas{align-items:center;text-align:center}
 .cover{display:flex;flex-direction:column;align-items:center;position:relative}
-.cover-rings{position:absolute;left:50%;top:44%;width:0;height:0}
+.cover-rings{position:absolute;left:50%;top:44%;width:0;height:0;pointer-events:none;z-index:0}
+.cover>*:not(.cover-rings){position:relative;z-index:1}
 .cover-rings i{position:absolute;border:1px solid rgba(255,95,31,.16);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);animation:ring 7s linear infinite}
 .cover-rings i:nth-child(1){width:420px;height:420px}
 .cover-rings i:nth-child(2){width:640px;height:640px;animation-delay:-2.3s;border-color:rgba(255,95,31,.1)}
@@ -103,19 +104,71 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
 .stat-l{margin-top:10px;font-size:16px;color:var(--mut)}
 
 /* ---------- marco zero */
-.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
-.qcard{display:flex;flex-direction:column;gap:12px;text-align:left;padding:22px 22px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);min-height:150px;position:relative;transition:border-color .3s,background .3s,transform .3s var(--ease)}
-.qcard:hover{transform:translateY(-3px);border-color:rgba(255,95,31,.35)}
-.qcard .qt{font-family:var(--d);font-size:21px;font-weight:600;line-height:1.22;letter-spacing:-.01em}
-.qcard .qk{position:absolute;right:18px;top:18px;width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.2);display:grid;place-items:center;color:transparent;transition:all .3s var(--ease)}
-.qcard.done{background:linear-gradient(160deg,rgba(255,95,31,.16),rgba(255,255,255,.02));border-color:rgba(255,95,31,.55)}
-.qcard.done .qk{background:var(--o);border-color:var(--o);color:#fff;transform:scale(1.08)}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:2px}
+.qcard{display:flex;flex-direction:column;gap:11px;padding:16px 16px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.qcard.done{background:linear-gradient(160deg,rgba(255,95,31,.13),rgba(255,255,255,.02));border-color:rgba(255,95,31,.45)}
+.qhead{display:flex;gap:10px;align-items:baseline;min-height:66px}
+.qcard .qt{font-family:var(--d);font-size:18px;font-weight:600;line-height:1.22;letter-spacing:-.01em}
+.qcard .note{font-size:14px;padding:7px 11px;margin-top:auto}
+/* opções */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:var(--mut);background:rgba(255,255,255,.03);transition:all .2s var(--ease)}
+.chips button:hover{border-color:rgba(255,95,31,.6);color:#fff}
+.chips button.sel{background:linear-gradient(100deg,var(--o2),var(--o));border-color:transparent;color:#fff;box-shadow:0 4px 16px rgba(255,80,20,.3)}
 
 /* ---------- metas */
-.goals{display:flex;flex-direction:column;gap:14px;margin-top:4px}
-.goal{display:grid;grid-template-columns:430px 1fr;gap:22px;align-items:center;padding:16px 18px 16px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.goal-q{font-family:var(--d);font-size:22px;font-weight:600;line-height:1.25;display:flex;gap:14px;align-items:baseline}
-.goal .note{min-height:62px}
+.goals{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.goal{display:grid;grid-template-columns:430px 1fr;gap:22px;align-items:center;padding:13px 16px 13px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.goal-q{font-family:var(--d);font-size:20px;font-weight:600;line-height:1.25;display:flex;gap:14px;align-items:baseline}
+.goal-a{display:flex;flex-direction:column;gap:8px}
+.goal .note{min-height:52px}
+.goal-a .chips+.note{min-height:40px}
+.sq .chips{margin-top:12px}
+
+/* ---------- mini diagnóstico */
+.s-diag .canvas{gap:16px}
+.s-diag .h2{font-size:46px;max-width:none}
+.dg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.dg-head>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+#dgName{display:inline-block;max-width:640px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.dg-btn{flex:none;display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px;color:#140800;background:linear-gradient(100deg,var(--o),var(--y));box-shadow:0 10px 30px rgba(255,110,30,.35);transition:transform .2s}
+.dg-btn:hover{transform:translateY(-2px)}
+.dg{display:grid;grid-template-columns:500px 1fr;gap:18px}
+.dg-l{display:flex;flex-direction:column;gap:12px}
+.dg-score{display:flex;gap:20px;align-items:center;padding:18px 22px;border-radius:20px;background:linear-gradient(160deg,rgba(255,95,31,.12),rgba(255,255,255,.02) 60%);border:1px solid var(--line)}
+.dg-lvl{font-family:var(--d);font-weight:800;font-size:28px;letter-spacing:-.02em}
+.dg-lvltx{font-size:14px;color:var(--mut);line-height:1.45;margin-top:4px}
+.ring{position:relative;flex:none;width:64px;height:64px}
+.ring.big{width:112px;height:112px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tr{stroke:rgba(255,255,255,.1)}
+.ring .val{stroke:url(#rg);stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--d);font-weight:800;font-size:18px}
+.ring.big span{font-size:34px}
+.dg-pils{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pil{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
+.pil b{font-family:var(--d);font-size:14px;color:#fff;line-height:1.2}
+.pil small{font-size:11.5px;color:var(--dim)}
+.dg-sim{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding:12px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.dg-sim div{text-align:center;border-right:1px solid var(--line)}
+.dg-sim div:last-child{border:0}
+.dg-sim small{display:block;font-size:11.5px;color:var(--dim)}
+.dg-sim b{font-family:var(--d);font-size:21px;color:#fff}
+.dg-sim div:last-child b{color:var(--o)}
+.dg-r{display:flex;flex-direction:column;gap:12px;min-width:0}
+.dg-box{padding:16px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.dg-h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:10px}
+.dg-att{list-style:none;display:flex;flex-direction:column;gap:8px}
+.dg-att li{position:relative;padding-left:20px;font-size:14px;line-height:1.45;color:var(--mut)}
+.dg-att li::before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--o)}
+.dg-att li.ok::before{background:#2fd27a}
+.dg-goals{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}
+.dg-goals div small{display:block;font-size:11.5px;color:var(--dim)}
+.dg-goals div p{font-size:14px;color:#fff;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dg-empty{color:var(--dim)!important;font-style:italic}
+
+/* ---------- documento do diagnóstico (só aparece no PDF) */
+#diagDoc{display:none}
 
 /* ---------- compromisso */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;margin-top:16px}
@@ -329,13 +382,50 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
 .hint kbd{font-family:var(--s);padding:2px 6px;border-radius:5px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut)}
 
 /* ---------- impressão / PDF */
+.dd{width:794px;min-height:1123px;padding:46px 52px 40px;background:radial-gradient(ellipse 80% 40% at 85% 0%,rgba(255,95,31,.22),transparent 70%),#070707;color:#fff;font-family:var(--s);display:flex;flex-direction:column;gap:18px}
+.dd-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.dd-top img{height:42px}
+.dd-top p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);text-align:right;line-height:1.6}
+.dd-top p b{color:var(--o)}
+.dd h1{font-family:var(--d);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.dd h1 span{color:var(--o)}
+.dd h2{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--o);font-weight:700;margin-bottom:8px}
+.dd-sc{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:12px;align-items:stretch}
+.dd-card{padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.dd-card.hl{background:linear-gradient(160deg,rgba(255,95,31,.2),rgba(255,255,255,.03));border-color:rgba(255,95,31,.45)}
+.dd-n{font-family:var(--d);font-weight:800;font-size:34px;line-height:1}
+.dd-card small{display:block;font-size:11px;color:var(--mut);margin-top:4px}
+.dd-bar{height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:10px;overflow:hidden}
+.dd-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--o2),var(--y))}
+.dd ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.dd li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.5;color:rgba(255,255,255,.78)}
+.dd li::before{content:"";position:absolute;left:0;top:6px;width:7px;height:7px;border-radius:50%;background:var(--o)}
+.dd li.ok::before{background:#2fd27a}
+.dd-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dd-kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.dd-kv small{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.04em}
+.dd-kv p{font-size:12.5px;line-height:1.45}
+.dd-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 16px}
+.dd-steps div{font-size:12px;color:rgba(255,255,255,.78)}
+.dd-steps b{color:var(--o);font-weight:700;margin-right:6px}
+.dd-foot{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:var(--dim);display:flex;justify-content:space-between}
 @media print{
+  body.pdiag .deck{display:none!important}
+  body.pdiag #diagDoc{display:block!important}
+  body.pdiag .dd{-webkit-print-color-adjust:exact;print-color-adjust:exact;width:210mm;height:296mm;min-height:0;overflow:hidden}
+  html:has(body.pdiag),body.pdiag{height:auto!important;overflow:visible!important}
+  body.pdiag .top,body.pdiag .nav,body.pdiag .hint,body.pdiag .ov,body.pdiag .amb{display:none!important}
+}
+@media print{
+  body:not(.pdiag) #diagDoc{display:none!important}
   @page{size:1280px 720px;margin:0}
   html,body{overflow:visible;height:auto;background:var(--bg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .top,.nav,.ov,.hint,.amb{display:none!important}
   .deck{position:static}
   .slide{position:relative;visibility:visible;opacity:1;width:1280px;height:720px;page-break-after:always;break-after:page;overflow:hidden;background:radial-gradient(ellipse 60% 60% at 25% 15%,rgba(255,95,31,.16),transparent 70%),var(--bg)}
   .canvas{transform:none!important;left:0!important;top:0!important}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  body:not(.pdiag)>svg{display:none}
   .rv,.bub{opacity:1!important;transform:none!important;filter:none!important;animation:none!important}
   .cv-line{stroke-dashoffset:0!important;animation:none!important}
   .note{border-color:rgba(255,255,255,.12)}
@@ -383,11 +473,11 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
 <div class="stats"><div class="stat rv" style="--d:3"><div class="stat-v">+R$<span class="count" data-to="20">20</span>M</div><div class="stat-l">já investidos em mídia paga</div></div><div class="stat rv" style="--d:4"><div class="stat-v">+<span class="count" data-to="800">800</span></div><div class="stat-l">escritórios atendidos</div></div><div class="stat rv" style="--d:5"><div class="stat-v">+R$<span class="count" data-to="120">120</span>M</div><div class="stat-l">possibilitados em honorários</div></div></div>
 <p class="lead rv" style="--d:6">Somos um hub de soluções em marketing e vendas para advogados e escritórios de advocacia, com a visão de crescer cada vez mais parceiros por meio de <b>Gestão, Marketing e Vendas</b>.</p></div></section>
 <section class="slide " data-key="marco" data-label="Marco Zero"><div class="canvas">
-<p class="kicker rv">Ponto de partida</p><h2 class="h2 rv" style="--d:1">Marco <span class='grad'>Zero</span></h2><p class="lead rv" style="--d:2">Onde o escritório está hoje. Clique em cada pergunta conforme formos respondendo.</p>
-<div class="qgrid"><button class="qcard rv" style="--d:3" data-store="mz0" type="button"><span class="qn">01</span><span class="qt">Já atuou com o digital?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button class="qcard rv" style="--d:4" data-store="mz1" type="button"><span class="qn">02</span><span class="qt">Já fechou contratos? Quantos?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button class="qcard rv" style="--d:5" data-store="mz2" type="button"><span class="qn">03</span><span class="qt">Como funciona o comercial hoje? Pessoas, processos, ferramentas?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button class="qcard rv" style="--d:6" data-store="mz3" type="button"><span class="qn">04</span><span class="qt">Como é sua presença no digital? Tem site ou GMN?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button class="qcard rv" style="--d:7" data-store="mz4" type="button"><span class="qn">05</span><span class="qt">Hoje, qual o seu faturamento?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button><button class="qcard rv" style="--d:8" data-store="mz5" type="button"><span class="qn">06</span><span class="qt">Tem posicionamento digital ativo? Produz conteúdo de forma orgânica?</span><span class="qk"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button></div></div></section>
+<p class="kicker rv">Ponto de partida</p><h2 class="h2 rv" style="--d:1">Marco <span class='grad'>Zero</span></h2><p class="lead rv" style="--d:2">Onde o escritório está hoje. Marque a opção e anote o que o cliente disser.</p>
+<div class="qgrid"><div class="qcard rv" style="--d:3"><div class="qhead"><span class="qn">01</span><span class="qt">Já atuou com o digital?</span></div><div class="chips" data-store="mz0"><button type="button" data-v="0">Nunca</button><button type="button" data-v="1">Já testou</button><button type="button" data-v="2">Atua hoje</button></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz0n" data-ph="Anotar o que o cliente disse…"></div></div><div class="qcard rv" style="--d:4"><div class="qhead"><span class="qn">02</span><span class="qt">Já fechou contratos? Quantos?</span></div><div class="chips" data-store="mz1"><button type="button" data-v="0">Nenhum ainda</button><button type="button" data-v="1">Alguns</button><button type="button" data-v="2">Todo mês</button></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz1n" data-ph="Anotar o que o cliente disse…"></div></div><div class="qcard rv" style="--d:5"><div class="qhead"><span class="qn">03</span><span class="qt">Como funciona o comercial hoje? Pessoas, processos, ferramentas?</span></div><div class="chips" data-store="mz2"><button type="button" data-v="0">Só eu atendo</button><button type="button" data-v="1">Tenho equipe</button><button type="button" data-v="2">Equipe + processo</button></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz2n" data-ph="Anotar o que o cliente disse…"></div></div><div class="qcard rv" style="--d:6"><div class="qhead"><span class="qn">04</span><span class="qt">Como é sua presença no digital? Tem site ou GMN?</span></div><div class="chips" data-store="mz3"><button type="button" data-v="0">Nenhum</button><button type="button" data-v="1">Um dos dois</button><button type="button" data-v="2">Site e GMN</button></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz3n" data-ph="Anotar o que o cliente disse…"></div></div><div class="qcard rv" style="--d:7"><div class="qhead"><span class="qn">05</span><span class="qt">Hoje, qual o seu faturamento?</span></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz4n" data-ph="Valor ou faixa informada…"></div></div><div class="qcard rv" style="--d:8"><div class="qhead"><span class="qn">06</span><span class="qt">Tem posicionamento digital ativo? Produz conteúdo de forma orgânica?</span></div><div class="chips" data-store="mz5"><button type="button" data-v="0">Não</button><button type="button" data-v="1">Às vezes</button><button type="button" data-v="2">Com frequência</button></div><div class="note one" contenteditable="true" spellcheck="false" data-store="mz5n" data-ph="Anotar o que o cliente disse…"></div></div></div></div></section>
 <section class="slide " data-key="metas" data-label="Objetivos e metas"><div class="canvas">
 <p class="kicker rv">Direcionamento</p><h2 class="h2 rv" style="--d:1">Objetivos e <span class='grad'>Metas</span></h2>
-<div class="goals"><div class="goal rv" style="--d:3"><div class="goal-q"><span class="qn">01</span>Qual o principal objetivo que o escritório tem para esse ano?</div><div class="note" contenteditable="true" spellcheck="false" data-store="obj" data-ph="Clique para anotar a resposta…"></div></div><div class="goal rv" style="--d:4"><div class="goal-q"><span class="qn">02</span>Quais suas metas mensais?</div><div class="note" contenteditable="true" spellcheck="false" data-store="meta" data-ph="Clique para anotar a resposta…"></div></div><div class="goal rv" style="--d:5"><div class="goal-q"><span class="qn">03</span>O que você espera para os próximos 3 meses do projeto?</div><div class="note" contenteditable="true" spellcheck="false" data-store="tres" data-ph="Clique para anotar a resposta…"></div></div></div></div></section>
+<div class="goals"><div class="goal rv" style="--d:3"><div class="goal-q"><span class="qn">01</span>Qual o principal objetivo que o escritório tem para esse ano?</div><div class="goal-a"><div class="note" contenteditable="true" spellcheck="false" data-store="obj" data-ph="Clique para anotar a resposta…"></div></div></div><div class="goal rv" style="--d:4"><div class="goal-q"><span class="qn">02</span>Quais suas metas mensais?</div><div class="goal-a"><div class="note" contenteditable="true" spellcheck="false" data-store="meta" data-ph="Clique para anotar a resposta…"></div></div></div><div class="goal rv" style="--d:5"><div class="goal-q"><span class="qn">03</span>O que você espera para os próximos 3 meses do projeto?</div><div class="goal-a"><div class="note" contenteditable="true" spellcheck="false" data-store="tres" data-ph="Clique para anotar a resposta…"></div></div></div><div class="goal rv" style="--d:6"><div class="goal-q"><span class="qn">04</span>Qual tese ou área o escritório quer crescer primeiro?</div><div class="goal-a"><div class="chips" data-store="tese"><button type="button" data-v="0">Ainda não definida</button><button type="button" data-v="1">Tenho opções</button><button type="button" data-v="2">Definida</button></div><div class="note" contenteditable="true" spellcheck="false" data-store="tesen" data-ph="Qual tese ou área…"></div></div></div></div></div></section>
 <section class="slide " data-key="compromisso" data-label="Nossos objetivos"><div class="canvas">
 <p class="kicker rv">Nosso compromisso nos próximos meses</p><h2 class="h2 rv" style="--d:1">Nossos <span class='grad'>Objetivos</span></h2>
 <div class="steps"><div class="steps-line rv" style="--d:3"></div><div class="step rv" style="--d:3"><div class="step-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div><span class="step-n">01</span><h3>Estruturação das Campanhas</h3><p>Criação e configuração inicial.</p></div><div class="step rv" style="--d:4"><div class="step-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><span class="step-n">02</span><h3>Adaptação do Time de Atendimento</h3><p>Treinamento e alinhamento.</p></div><div class="step rv" style="--d:5"><div class="step-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div><span class="step-n">03</span><h3>Buscar Assertividade no Público</h3><p>Identificação do público ideal.</p></div><div class="step rv" style="--d:6"><div class="step-ic"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></div><span class="step-n">04</span><h3>Adaptação das Campanhas</h3><p>Otimização contínua.</p></div></div></div></section>
@@ -452,10 +542,7 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
 <section class="slide " data-key="sustenta" data-label="Sustentação do projeto"><div class="canvas">
 <p class="kicker rv">Orçamento & tempo de resultado</p><h2 class="h2 rv" style="--d:1">Sustentação do <span class='grad'>Projeto</span></h2>
 <div class="sus">
-  <div class="sus-qs">
-    <div class="sq rv" style="--d:3"><span class="qn">01</span><div><b>Sustentação do projeto</b><p>Você tem caixa para sustentar 3 meses de projeto (assessoria + anúncios)?</p></div></div>
-    <div class="sq rv" style="--d:4"><span class="qn">02</span><div><b>Expectativa de resultado (transparência total)</b><p>Você está ciente de que os resultados dependem não só da estratégia aplicada, mas também da execução e do comprometimento do seu escritório na conversão dos leads?</p></div></div>
-  </div>
+  <div class="sus-qs"><div class="sq rv" style="--d:3"><span class="qn">01</span><div><b>Sustentação do projeto</b><p>Você tem caixa para sustentar 3 meses de projeto (assessoria + anúncios)?</p><div class="chips" data-store="sus0"><button type="button" data-v="0">Sim</button><button type="button" data-v="1">Ainda não sei</button><button type="button" data-v="2">Não</button></div></div></div><div class="sq rv" style="--d:4"><span class="qn">02</span><div><b>Expectativa de resultado (transparência total)</b><p>Você está ciente de que os resultados dependem não só da estratégia aplicada, mas também da execução e do comprometimento do seu escritório na conversão dos leads?</p><div class="chips" data-store="sus1"><button type="button" data-v="0">Sim</button><button type="button" data-v="1">Ainda não sei</button><button type="button" data-v="2">Não</button></div></div></div></div>
   <div class="curve rv" style="--d:5">
     <svg viewBox="0 0 460 250" preserveAspectRatio="none" aria-hidden="true">
       <defs><linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-color="#FF3300"/><stop offset="1" stop-color="#FFB020"/></linearGradient>
@@ -497,6 +584,25 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
     </div>
   </div>
 </div></div></section>
+<section class="slide s-diag" data-key="diag" data-label="Mini diagnóstico"><div class="canvas">
+<div class="dg-head">
+  <div><p class="kicker rv">Mini diagnóstico</p><h2 class="h2 rv" style="--d:1">Diagnóstico de <span class='grad' id='dgName'>seu escritório</span></h2></div>
+  <button class="dg-btn rv" style="--d:2" id="dgPdf" type="button"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg> Baixar diagnóstico em PDF</button>
+</div>
+<div class="dg">
+  <div class="dg-l rv" style="--d:3">
+    <div class="dg-score">
+      <div class="ring big" id="dgAll"></div>
+      <div><p class="dg-lvl" id="dgLvl">—</p><p class="dg-lvltx" id="dgLvlTx"></p></div>
+    </div>
+    <div class="dg-pils" id="dgPils"></div>
+    <div class="dg-sim" id="dgSim"></div>
+  </div>
+  <div class="dg-r">
+    <div class="dg-box rv" style="--d:4"><p class="dg-h">Pontos de atenção</p><ul class="dg-att" id="dgAtt"></ul></div>
+    <div class="dg-box rv" style="--d:5"><p class="dg-h">Metas do escritório</p><div class="dg-goals" id="dgGoals"></div></div>
+  </div>
+</div></div></section>
 <section class="slide s-cover" data-key="fim" data-label="Vamos começar"><div class="canvas">
 <div class="cover">
   <div class="cover-rings" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -517,13 +623,17 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
 </nav>
 <div class="hint" id="hint"><kbd>←</kbd> <kbd>→</kbd> navegar · <kbd>G</kbd> visão geral · <kbd>F</kbd> tela cheia</div>
 
+<div id="diagDoc"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF3300"/><stop offset="1" stop-color="#FFB020"/></linearGradient></defs></svg>
+<script id="diagData" type="application/json">{"plano": "Pro", "perguntas": {"mz0": {"q": "Já atuou com o digital?", "ops": ["Nunca", "Já testou", "Atua hoje"], "pilar": "C"}, "mz1": {"q": "Já fechou contratos? Quantos?", "ops": ["Nenhum ainda", "Alguns", "Todo mês"], "pilar": "V"}, "mz2": {"q": "Como funciona o comercial hoje? Pessoas, processos, ferramentas?", "ops": ["Só eu atendo", "Tenho equipe", "Equipe + processo"], "pilar": "V"}, "mz3": {"q": "Como é sua presença no digital? Tem site ou GMN?", "ops": ["Nenhum", "Um dos dois", "Site e GMN"], "pilar": "C"}, "mz4": {"q": "Hoje, qual o seu faturamento?", "ops": null, "pilar": null}, "mz5": {"q": "Tem posicionamento digital ativo? Produz conteúdo de forma orgânica?", "ops": ["Não", "Às vezes", "Com frequência"], "pilar": "C"}, "tese": {"q": "Qual tese ou área o escritório quer crescer primeiro?", "ops": ["Ainda não definida", "Tenho opções", "Definida"], "pilar": "P"}, "sus0": {"q": "Você tem caixa para sustentar 3 meses de projeto (assessoria + anúncios)?", "ops": ["Sim", "Ainda não sei", "Não"], "pilar": null}, "sus1": {"q": "Você está ciente de que os resultados dependem não só da estratégia aplicada, mas também da execução e do comprometimento do seu escritório na conversão dos leads?", "ops": ["Sim", "Ainda não sei", "Não"], "pilar": null}}, "atencao": {"mz0:0": "Primeira vez no digital: os primeiros 30 a 45 dias são de aprendizado e de coleta de dados. Constância é o que destrava o resultado.", "mz1:0": "Ainda sem contratos pelo funil: o script de vendas e o curso comercial são prioridade, antes de aumentar o volume de leads.", "mz2:0": "Atendimento concentrado em uma pessoa: risco de não cumprir a regra dos 5 minutos. Defina quem responde os leads e em que horário.", "mz2:1": "Equipe sem processo definido: padronize a abordagem com o script e o follow-up de 5 pontos de contato.", "mz3:0": "Sem site nem Google Meu Negócio: quem pesquisa o escritório antes de fechar não encontra referência.", "mz5:0": "Sem conteúdo orgânico: o perfil do Instagram é a vitrine que o lead visita antes de chamar no WhatsApp.", "tese:0": "Tese ainda não definida: o alinhamento interno (dias 2 a 5) vai priorizar a tese com maior potencial de retorno.", "tese:1": "Mais de uma tese em vista: concentrar a verba em uma tese no início acelera o aprendizado das campanhas.", "sus0:1": "Fôlego de caixa a confirmar: os melhores resultados vêm a partir do 3º mês, com assessoria e anúncios rodando juntos.", "sus0:2": "Caixa curto para 3 meses: vale planejar a verba agora para o projeto não parar antes de maturar.", "sus1:1": "Alinhar expectativa: o resultado também depende da velocidade e da qualidade do atendimento do escritório.", "sus1:2": "Alinhar expectativa: o resultado também depende da velocidade e da qualidade do atendimento do escritório."}, "fortes": {"mz0": "Já atua no digital", "mz1": "Fecha contratos todo mês", "mz2": "Equipe comercial com processo definido", "mz3": "Site e Google Meu Negócio ativos", "mz5": "Produz conteúdo orgânico com frequência", "tese": "Tese prioritária já definida"}, "crono": [{"quando": "Dia 1", "t": "Reunião de onboarding"}, {"quando": "Dias 2–5", "t": "Alinhamento interno"}, {"quando": "Dia 6", "t": "Forms da LP + copy & design"}, {"quando": "Dia 7", "t": "Script de vendas"}, {"quando": "Dias 8–15", "t": "Início das campanhas"}, {"quando": "Dias 13–15", "t": "Página de vendas"}, {"quando": "Dia 17", "t": "1º alinhamento comercial"}]}</script>
+
 <div class="ov" id="ov"><h4>Visão geral</h4><div class="ov-grid" id="ovGrid"></div></div>
 
 <script>
 (function(){
   var PLAN = document.body.dataset.plan, KEY = 'e3-onb-' + PLAN + '-';
   var slides = [].slice.call(document.querySelectorAll('.slide'));
-  var N = slides.length, cur = 0;
+  var N = slides.length, cur = 0, renderDiagSafe = function(){};
   var pad = function(n){ return String(n).padStart(2,'0'); };
   document.getElementById('tot').textContent = pad(N);
 
@@ -575,6 +685,7 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
     var sp = spots[i % spots.length], r = document.documentElement.style;
     r.setProperty('--gx', sp[0] + '%'); r.setProperty('--gy', sp[1] + '%'); r.setProperty('--hx', sp[2] + '%'); r.setProperty('--hy', sp[3] + '%');
     countUp(slides[i]);
+    if (slides[i].dataset.key === 'diag' && window.__diag) renderDiagSafe();
     history.replaceState(null, '', '#' + (i + 1));
   }
 
@@ -616,17 +727,122 @@ body[data-plan="pro"] .plan-badge b{color:#140800;background:linear-gradient(100
     n.addEventListener('input', function(){ set(n.dataset.store, n.textContent.trim()); if (!n.textContent.trim()) n.textContent = ''; });
     n.addEventListener('keydown', function(e){ if (n.classList.contains('one') && e.key === 'Enter') { e.preventDefault(); n.blur(); } });
   });
-  document.querySelectorAll('.qcard[data-store]').forEach(function(q){
-    if (get(q.dataset.store) === '1') q.classList.add('done');
-    q.addEventListener('click', function(){ q.classList.toggle('done'); set(q.dataset.store, q.classList.contains('done') ? '1' : '0'); });
+  /* opções (chips): um clique marca, outro clique na mesma desmarca */
+  var ANS = {};
+  function markCard(g){ var c = g.closest('.qcard'); if (c) c.classList.toggle('done', ANS[g.dataset.store] != null); }
+  document.querySelectorAll('.chips[data-store]').forEach(function(g){
+    var k = g.dataset.store, v = get(k);
+    if (v !== null && v !== '') { ANS[k] = +v; var b = g.querySelector('[data-v="' + v + '"]'); if (b) b.classList.add('sel'); }
+    markCard(g);
+    g.addEventListener('click', function(ev){
+      var b = ev.target.closest('button'); if (!b) return;
+      var on = !b.classList.contains('sel');
+      g.querySelectorAll('button').forEach(function(x){ x.classList.remove('sel'); });
+      if (on) { b.classList.add('sel'); ANS[k] = +b.dataset.v; set(k, b.dataset.v); } else { delete ANS[k]; set(k, ''); }
+      markCard(g);
+    });
   });
   document.getElementById('bNew').onclick = function(){
-    if (!confirm('Começar um novo cliente? As anotações e as perguntas marcadas desta apresentação serão apagadas.')) return;
+    if (!confirm('Começar um novo cliente? As anotações, as respostas e o diagnóstico desta apresentação serão apagados.')) return;
     try { Object.keys(localStorage).forEach(function(k){ if (k.indexOf(KEY) === 0) localStorage.removeItem(k); }); } catch(e){}
     document.querySelectorAll('.note[data-store]').forEach(function(n){ n.textContent = ''; });
+    document.querySelectorAll('.chips button.sel').forEach(function(b){ b.classList.remove('sel'); });
     document.querySelectorAll('.qcard.done').forEach(function(q){ q.classList.remove('done'); });
+    ANS = {};
     go(0);
   };
+
+  /* ---------- mini diagnóstico */
+  var D = JSON.parse(document.getElementById('diagData').textContent);
+  var PIL = [['C','Canais de aquisição'],['P','Produtos jurídicos'],['V','Processo comercial']];
+  function txt(k){ var n = document.querySelector('.note[data-store="' + k + '"]'); return n ? n.textContent.trim() : ''; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function nivel(s){
+    if (s == null) return ['Aguardando respostas','Marque as opções do Marco Zero, das metas e da sustentação para gerar a nota.'];
+    if (s < 40) return ['Em estruturação','A base ainda está sendo montada. O foco dos primeiros 30 dias é estruturar o atendimento e o funil.'];
+    if (s < 70) return ['Em evolução','Já existe uma base. O ganho está em padronizar o processo e dar constância às campanhas.'];
+    return ['Pronto para escalar','Estrutura madura. O foco é ganhar volume mantendo a qualidade do atendimento.'];
+  }
+  function calcDiag(){
+    var pil = {};
+    PIL.forEach(function(p){
+      var v = [];
+      Object.keys(D.perguntas).forEach(function(k){ if (D.perguntas[k].pilar === p[0] && ANS[k] != null) v.push(ANS[k] * 50); });
+      pil[p[0]] = v.length ? Math.round(v.reduce(function(a,b){return a+b;}, 0) / v.length) : null;
+    });
+    var vals = PIL.map(function(p){ return pil[p[0]]; }).filter(function(x){ return x != null; });
+    var total = vals.length ? Math.round(vals.reduce(function(a,b){return a+b;}, 0) / vals.length) : null;
+    var att = [];
+    Object.keys(ANS).forEach(function(k){ var m = D.atencao[k + ':' + ANS[k]]; if (m && att.indexOf(m) < 0) att.push(m); });
+    var fortes = [];
+    Object.keys(ANS).forEach(function(k){ var q = D.perguntas[k]; if (q && q.pilar && ANS[k] === 2 && D.fortes[k]) fortes.push(D.fortes[k]); });
+    var g = function(id){ return (document.getElementById(id) || {}).textContent || ''; };
+    return {
+      nome: txt('cliente'), pil: pil, total: total, att: att, fortes: fortes,
+      metas: [['Objetivo do ano', txt('obj')], ['Meta mensal', txt('meta')], ['Expectativa para 3 meses', txt('tres')],
+              ['Tese / área prioritária', txt('tesen') || (ANS.tese != null ? D.perguntas.tese.ops[ANS.tese] : '')],
+              ['Faturamento informado', txt('mz4n')], ['Comercial hoje', [ANS.mz2 != null ? D.perguntas.mz2.ops[ANS.mz2] : '', txt('mz2n')].filter(Boolean).join(' · ')]],
+      sim: { inv: ($('cacInv') || {}).value, leads: g('cacLeads'), contratos: g('cacContratos'), cac: g('cacCac'), cpl: ($('cacCpl') || {}).value, tax: ($('cacTax') || {}).value }
+    };
+  }
+  function ring(v, big){
+    var r = 42, c = 2 * Math.PI * r, off = v == null ? c : c * (1 - v / 100);
+    return '<svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="' + (big ? 9 : 10) + '"/>' +
+      '<circle class="val" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="' + (big ? 9 : 10) + '" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + c.toFixed(1) + '" data-off="' + off.toFixed(1) + '"/></svg>' +
+      '<span>' + (v == null ? '—' : v) + '</span>';
+  }
+  function renderDiag(){
+    var d = calcDiag(), lv = nivel(d.total);
+    $('dgName').textContent = d.nome || 'seu escritório';
+    $('dgAll').innerHTML = ring(d.total, true);
+    $('dgLvl').textContent = lv[0]; $('dgLvlTx').textContent = lv[1];
+    $('dgPils').innerHTML = PIL.map(function(p){ return '<div class="pil"><div class="ring">' + ring(d.pil[p[0]]) + '</div><b>' + p[1] + '</b></div>'; }).join('');
+    $('dgSim').innerHTML = '<div><small>Investimento/mês</small><b>R$ ' + (+d.sim.inv || 0).toLocaleString('pt-BR') + '</b></div><div><small>Leads · contratos</small><b>' + d.sim.leads + ' · ' + d.sim.contratos + '</b></div><div><small>CAC estimado</small><b>' + d.sim.cac + '</b></div>';
+    var att = d.att.slice(0, 4).map(function(a){ return '<li>' + esc(a) + '</li>'; });
+    if (!att.length) att = [d.total == null ? '<li class="dg-empty">Os pontos aparecem conforme as respostas são marcadas.</li>' : '<li class="ok">Nenhum ponto crítico nas respostas. Seguimos o cronograma e o foco vira escala.</li>'];
+    if (d.att.length > 4) att.push('<li class="dg-empty">+ ' + (d.att.length - 4) + ' no PDF completo</li>');
+    $('dgAtt').innerHTML = att.join('');
+    $('dgGoals').innerHTML = d.metas.slice(0, 4).map(function(m){ return '<div><small>' + m[0] + '</small><p class="' + (m[1] ? '' : 'dg-empty') + '">' + esc(m[1] || 'Não informado') + '</p></div>'; }).join('');
+    requestAnimationFrame(function(){ setTimeout(function(){ document.querySelectorAll('.s-diag .val').forEach(function(c){ c.style.strokeDashoffset = c.dataset.off; }); }, 250); });
+    return d;
+  }
+  function docDiag(){
+    var d = calcDiag(), lv = nivel(d.total), hoje = new Date().toLocaleDateString('pt-BR');
+    var bar = function(v){ return '<div class="dd-bar"><i style="width:' + (v || 0) + '%"></i></div>'; };
+    var att = d.att.length ? d.att.map(function(a){ return '<li>' + esc(a) + '</li>'; }).join('') : '<li class="ok">Nenhum ponto crítico nas respostas marcadas.</li>';
+    var fortes = d.fortes.length ? '<div class="dd-card"><h2>Pontos fortes</h2><ul>' + d.fortes.map(function(f){ return '<li class="ok">' + esc(f) + '</li>'; }).join('') + '</ul></div>' : '';
+    $('diagDoc').innerHTML = '<div class="dd">' +
+      '<div class="dd-top"><img src="' + document.querySelector('.top img').src + '" alt="E3 Digital"><p>Mini diagnóstico · <b>Assessoria ' + D.plano + '</b><br>Onboarding de ' + hoje + '</p></div>' +
+      '<h1>Diagnóstico de <span>' + esc(d.nome || 'seu escritório') + '</span></h1>' +
+      '<div class="dd-sc"><div class="dd-card hl"><div class="dd-n">' + (d.total == null ? '—' : d.total) + '<span style="font-size:16px;color:rgba(255,255,255,.5)">/100</span></div><small>' + lv[0] + '</small></div>' +
+      PIL.map(function(p){ var v = d.pil[p[0]]; return '<div class="dd-card"><div class="dd-n" style="font-size:26px">' + (v == null ? '—' : v) + '</div><small>' + p[1] + '</small>' + bar(v) + '</div>'; }).join('') + '</div>' +
+      '<p style="font-size:13px;color:rgba(255,255,255,.7);line-height:1.5">' + lv[1] + '</p>' +
+      '<div class="dd-2"><div class="dd-card"><h2>Pontos de atenção</h2><ul>' + att + '</ul></div>' +
+      '<div style="display:flex;flex-direction:column;gap:16px">' + fortes +
+      '<div class="dd-card"><h2>Simulação da reunião</h2><div class="dd-kv"><div><small>Investimento mensal</small><p>R$ ' + (+d.sim.inv || 0).toLocaleString('pt-BR') + '</p></div><div><small>CPL · fechamento</small><p>R$ ' + String(d.sim.cpl).replace('.', ',') + ' · ' + String(d.sim.tax).replace('.', ',') + '%</p></div><div><small>Leads/mês estimados</small><p>' + d.sim.leads + '</p></div><div><small>Contratos/mês · CAC</small><p>' + d.sim.contratos + ' · ' + d.sim.cac + '</p></div></div></div></div></div>' +
+      '<div class="dd-card"><h2>Metas e ponto de partida</h2><div class="dd-kv">' + d.metas.map(function(m){ return '<div><small>' + m[0] + '</small><p>' + esc(m[1] || '—') + '</p></div>'; }).join('') + '</div></div>' +
+      '<div class="dd-card"><h2>Próximos passos</h2><div class="dd-steps">' + D.crono.map(function(c){ return '<div><b>' + c.quando + '</b>' + esc(c.t) + '</div>'; }).join('') +
+      '<div><b>Sempre</b>Atender cada lead em até 5 minutos</div><div><b>Sempre</b>Mínimo de 5 pontos de contato por lead</div></div></div>' +
+      '<div class="dd-foot"><span>E3 Digital · o hub de marketing e vendas para advogados</span><span>Estimativas ilustrativas, não são promessa de resultado.</span></div></div>';
+  }
+  function printDiag(){
+    docDiag();
+    var st = document.createElement('style'); st.id = 'pgA4'; st.textContent = '@page{size:A4;margin:0}'; document.body.appendChild(st);
+    var t0 = document.title, nome = txt('cliente');
+    document.title = 'Diagnóstico E3' + (nome ? ' - ' + nome : '');
+    document.body.classList.add('pdiag');
+    var done = function(){ document.body.classList.remove('pdiag'); var s = $('pgA4'); if (s) s.remove(); document.title = t0; removeEventListener('afterprint', done); };
+    addEventListener('afterprint', done);
+    window.print();
+  }
+  window.__diag = { calc: calcDiag, doc: docDiag, print: printDiag };
+  renderDiagSafe = renderDiag;
+  addEventListener('beforeprint', function(){
+    if (document.body.classList.contains('pdiag')) return;
+    renderDiag();
+    document.querySelectorAll('.s-diag .val').forEach(function(c){ c.style.transition = 'none'; c.style.strokeDashoffset = c.dataset.off; });
+  });
+  document.getElementById('dgPdf').onclick = printDiag;
   /* no PDF os contadores saem com o valor final */
   addEventListener('beforeprint', function(){ document.querySelectorAll('.count').forEach(function(el){ el.textContent = el.dataset.to; }); });
 
